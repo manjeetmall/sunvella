@@ -1,0 +1,423 @@
+:root {
+    --ink: #102a2e;
+    --wine: #0f4c4f;
+    --tan: #e3a13b;
+    --paper: #f7f9f8;
+    --stone: #ecf0ee
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font: 17px/1.65 Jost, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink)
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Marcellus', Georgia, serif;
+    line-height: 1.15;
+    margin: .3em 0
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4.2rem)
+}
+
+h2 {
+    font-size: 2rem
+}
+
+a {
+    color: var(--wine)
+}
+
+img {
+    max-width: 100%
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--paper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14px 5%;
+    border-bottom: 1px solid var(--stone)
+}
+
+.logo {
+    font-size: 1.8rem;
+    text-decoration: none;
+    color: var(--ink)
+}
+
+nav {
+    display: flex;
+    gap: 28px
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 2px solid transparent;
+    transition: .25s
+}
+
+nav a:hover,
+nav a[aria-current] {
+    border-color: var(--tan)
+}
+
+.menu {
+    display: none
+}
+
+.btn {
+    display: inline-block;
+    background: var(--wine);
+    color: #fff;
+    border: 1px solid var(--wine);
+    padding: 11px 22px;
+    font: 500 1rem Jost, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s
+}
+
+.btn:hover {
+    background: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #0003
+}
+
+.light {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff
+}
+
+.light:hover {
+    color: #fff
+}
+
+:focus-visible {
+    outline: 3px solid var(--tan);
+    outline-offset: 2px
+}
+
+.slider {
+    display: grid;
+    position: relative;
+    color: #fff
+}
+
+.slide {
+    grid-area: 1/1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 60px 7% 80px;
+    min-height: 520px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s, visibility .8s
+}
+
+.slide.on {
+    opacity: 1;
+    visibility: visible
+}
+
+.slide img {
+    width: 100%;
+    border-radius: 50% 50% 45% 45%;
+    transform: translateX(50px) rotate(-4deg);
+    transition: transform 1s
+}
+
+.slide.on img {
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 20px 20px #0006)
+}
+
+.s0 {
+    background: #0f4c4f
+}
+
+.s1 {
+    background: #6e2433
+}
+
+.s2 {
+    background: #102a2e
+}
+
+.dots {
+    position: absolute;
+    bottom: 24px;
+    left: 7%;
+    display: flex;
+    gap: 10px
+}
+
+.dots button {
+    width: 36px;
+    height: 6px;
+    border: 0;
+    background: #fff5;
+    cursor: pointer
+}
+
+.dots button.on {
+    background: var(--tan)
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: auto;
+    padding: 50px 22px
+}
+
+.text {
+    max-width: 760px
+}
+
+.cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 28px
+}
+
+.cats a {
+    padding: 12px 26px;
+    border: 1px solid var(--wine);
+    text-decoration: none;
+    transition: .25s
+}
+
+.cats a:hover {
+    background: var(--wine);
+    color: #fff
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 36px 26px
+}
+
+.card {
+    display: flex;
+    flex-direction: column
+}
+
+.card p {
+    margin: 4px 0 10px
+}
+
+.card strong {
+    margin-top: auto;
+    font-size: 1.3rem
+}
+
+.shot {
+    background: var(--stone);
+    padding: 14px;
+    overflow: hidden;
+    border-radius: 14px 14px 80px 80px
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    transition: transform .4s
+}
+
+.card:hover .shot img {
+    transform: scale(1.08) rotate(-4deg)
+}
+
+.muted {
+    opacity: .7
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px
+}
+
+.row .btn {
+    flex: 1
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #b9b1aa;
+    background: #fff;
+    max-width: 100%
+}
+
+input[type=number] {
+    width: 80px
+}
+
+.scroll {
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+td,
+th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--stone)
+}
+
+.thumb {
+    width: 70px;
+    vertical-align: middle
+}
+
+.order {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+}
+
+.order label {
+    display: flex;
+    flex-direction: column
+}
+
+.order .wide,
+.order .btn {
+    grid-column: 1/-1
+}
+
+.order .check {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center
+}
+
+.hp {
+    position: absolute;
+    left: -9999px
+}
+
+.error {
+    background: #fbe4e4;
+    padding: 10px 14px;
+    border-left: 4px solid #a11
+}
+
+details {
+    border-bottom: 1px solid var(--stone);
+    padding: 14px 0
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 500
+}
+
+footer {
+    background: var(--ink);
+    color: #eee;
+    padding: 45px 5% 20px;
+    margin-top: 40px
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px
+}
+
+footer a {
+    display: block;
+    color: var(--tan);
+    overflow-wrap: anywhere
+}
+
+@media(max-width:760px) {
+    .menu {
+        display: block;
+        padding: 8px 14px
+    }
+
+    .js nav {
+        display: none
+    }
+
+    nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px
+    }
+
+    .js nav.open {
+        display: flex
+    }
+
+    .slide {
+        grid-template-columns: 1fr;
+        padding: 35px 24px 70px
+    }
+
+    .order {
+        grid-template-columns: 1fr
+    }
+
+    .order label {
+        grid-column: 1/-1
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important
+    }
+}
+
+section {
+    scroll-margin-top: 80px
+}
+
+@media(max-width:760px) {
+    section {
+        scroll-margin-top: 20px
+    }
+
+    .top {
+        position: static
+    }
+}
+
+.card .btn {
+    margin-top: 10px;
+    text-align: center
+}
